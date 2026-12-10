@@ -535,6 +535,102 @@
       font-style: italic;
     }
 
+    /* ─── COUPLE PHOTO ─── */
+    .photo-section {
+      background: linear-gradient(180deg, var(--ivory), var(--cream));
+      padding: 80px 24px;
+      position: relative;
+      text-align: center;
+    }
+
+    .photo-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--saffron), var(--gold), transparent);
+      background-size: 200%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    .photo-container {
+      max-width: 500px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .photo-frame {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(45,90,39,0.15);
+      border: 8px solid white;
+      background: white;
+      transition: all 0.4s ease;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      background: linear-gradient(135deg, var(--saffron), var(--gold), var(--forest));
+      border-radius: 24px;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .photo-frame:hover::before {
+      opacity: 1;
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 80px rgba(45,90,39,0.25);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .photo-caption {
+      margin-top: 24px;
+      font-size: 15px;
+      color: var(--forest);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* Decorative corner flourishes */
+    .photo-container::before,
+    .photo-container::after {
+      content: '✦';
+      position: absolute;
+      font-size: 24px;
+      color: var(--gold);
+      opacity: 0.6;
+      animation: sparkle 3s ease-in-out infinite;
+    }
+
+    .photo-container::before {
+      top: -10px;
+      left: -10px;
+    }
+
+    .photo-container::after {
+      top: -10px;
+      right: -10px;
+      animation-delay: 1.5s;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.6; transform: scale(1) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+    }
+
     /* ─── EVENTS SECTION ─── */
     .events-section {
       background: linear-gradient(180deg, var(--forest-dark) 0%, var(--forest) 60%, #3D5A35 100%);
@@ -1279,6 +1375,17 @@
     </h2>
     <div class="gold-rule reveal"><span>✦</span></div>
 
+    <!-- Couple Photo -->
+    <div class="photo-container reveal" style="margin: 48px auto 56px;">
+      <div class="photo-frame">
+        <img src="couple-photo.jpg" alt="Shailja & Aman" />
+      </div>
+      <p class="photo-caption">
+        <span class="hi">शैलजा ध्यानी & अमन भट्ट</span>
+        <span class="en">Shailja Dhyani & Aman Bhatt</span>
+      </p>
+    </div>
+
     <p class="invite-body reveal">
       <span class="hi">परमपिता परमेश्वर की कृपा एवं परिवार के आशीर्वाद से हम हर्षपूर्वक आपको अपनी इस शुभ वेला में सम्मिलित होने का सादर निमंत्रण देते हैं।</span>
       <span class="en">With the blessings of the Almighty and the love of our families, we joyfully invite you to grace this sacred occasion and be a part of our forever journey.</span>
@@ -1290,10 +1397,10 @@
           <span class="hi">वधू पक्ष</span><span class="en">Bride's Family</span>
         </p>
         <p class="fc-name">
-          <span class="hi">शैलजा धौनी</span><span class="en">Shailja Dhyani</span>
+          <span class="hi">शैलजा ध्यानी</span><span class="en">Shailja Dhyani</span>
         </p>
         <p class="fc-parents">
-          <span class="hi">श्री जगदीश धौनी एवं श्रीमती देवेश्वरी धौनी की सुपुत्री</span>
+          <span class="hi">श्री जगदीश ध्यानी एवं श्रीमती देवेश्वरी ध्यानी की सुपुत्री</span>
           <span class="en">Daughter of Shri Jagdish Dhyani &amp; Smt. Deveshwari Dhyani</span>
         </p>
       </div>
